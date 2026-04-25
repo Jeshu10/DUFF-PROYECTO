@@ -1,0 +1,231 @@
+:root {
+    --neon-green: #CCFF00;
+    --neon-magenta: #FF00FF;
+    --deep-base: #000000;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--deep-base);
+    background-image: 
+        radial-gradient(at 10% 10%, rgba(255, 0, 255, 0.2) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(204, 255, 0, 0.2) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(0, 255, 255, 0.15) 0px, transparent 70%);
+    background-size: 200% 200%;
+    animation: galaxyFlow 15s ease infinite alternate;
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+}
+
+@keyframes galaxyFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--neon-green);
+    text-shadow: 0 0 15px var(--neon-green);
+}
+
+nav a {
+    color: #fff; text-decoration: none;
+    margin-left: 30px; font-weight: 700; font-size: 0.9rem;
+    transition: 0.3s; opacity: 0.7;
+}
+
+nav a:hover { opacity: 1; color: var(--neon-magenta); }
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+}
+
+.video-vertical-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.5);
+}
+
+.hero-title {
+    font-size: 15vw;
+    font-family: 'Oswald', sans-serif;
+    background: linear-gradient(to bottom, #fff, rgba(255,255,255,0.1));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+}
+
+.hero-tagline p {
+    letter-spacing: 10px;
+    font-weight: 900;
+    color: var(--neon-green);
+}
+
+/* SABORES GRID */
+.sabores {
+    padding: 100px 8%;
+}
+
+.section-title {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+    font-family: 'Oswald', sans-serif;
+    color: var(--neon-green);
+}
+
+.grid-sabores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.card-sabor {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 40px 20px;
+    border-radius: 30px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.card-sabor:hover {
+    transform: translateY(-15px);
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.2);
+}
+
+.img-container {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.lata-mini {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* STORY */
+.story {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 10%;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.story-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.story-text h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.video-box {
+    width: 500px;
+    height: 300px;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 2px solid var(--neon-magenta);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+}
+
+.video-box video {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+/* CTA */
+.cta-section {
+    padding: 80px;
+    text-align: center;
+}
+
+.btn-black {
+    background: var(--neon-green);
+    color: #000;
+    padding: 20px 60px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-black:hover {
+    transform: scale(1.1);
+    background: #fff;
+    box-shadow: 0 0 40px #fff;
+}
+
+/* FOOTER */
+footer {
+    padding: 50px;
+    text-align: center;
+    opacity: 0.5;
+    border-top: 1px solid var(--glass-border);
+}
+/* Clase que se activará al hacer clic */
+.lata-mini.zoom {
+    transform: scale(1.8); /* Se agranda casi al doble */
+    z-index: 5000; /* Se pone por encima de todo */
+    position: relative;
+    cursor: zoom-out;
+    filter: drop-shadow(0 0 30px var(--neon-green)); /* Brillo extra al ampliar */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Opcional: Oscurecer un poco el fondo cuando hay zoom */
+.card-sabor.focus-mode {
+    z-index: 4000;
+    border-color: var(--neon-green);
+}
+
+/* Cambia el cursor para que el usuario sepa que puede cliquear */
+.lata-mini {
+    cursor: zoom-in;
+}
